@@ -35,7 +35,7 @@ static int checksum_is_valid(const uint8_t *bytes, size_t size)
     return checksum == read_le16(bytes + 8);
 }
 
-static void emit_packet(const YDLidar *lidar, const uint8_t *bytes)
+static void emit_packet(const YDLidar *lidar, const uint8_t *bytes)//解包雷达扫描出的点
 {
     const unsigned int count = bytes[3];
     const float first = (float)(read_le16(bytes + 4) >> 1) / 64.0f;

@@ -4,9 +4,9 @@
 #include "Obstacle.h"
 #include "YDLidar.h"
 
-#define LIDAR_SCAN_BATCH_TURNS 5u
-#define LIDAR_SCAN_MIN_MATCHES 3u
-#define LIDAR_SCAN_MATCH_ANGLE_DEG 3.0f
+#define LIDAR_SCAN_BATCH_TURNS 5u//一次扫描的圈数
+#define LIDAR_SCAN_MIN_MATCHES 3u//至少需要命中的圈数
+#define LIDAR_SCAN_MATCH_ANGLE_DEG 3.0f//最多允许的偏差
 #define LIDAR_SCAN_MATCH_RANGE_MM 80.0f
 
 #if LIDAR_SCAN_MIN_MATCHES == 0 || LIDAR_SCAN_MIN_MATCHES > LIDAR_SCAN_BATCH_TURNS || \

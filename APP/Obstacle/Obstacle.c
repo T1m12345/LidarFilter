@@ -57,13 +57,18 @@ static void add_to_group(ObstacleGroup *group, float angle, float range)
         group->first_range = range;
         group->min_angle = angle;
         group->max_angle = angle;
+        group->nearest_angle = angle;
         group->min_range = range;
         group->max_range = range;
         group->angle_sum = 0.0f;
     }
     if (angle < group->min_angle) { group->min_angle = angle; }
     if (angle > group->max_angle) { group->max_angle = angle; }
-    if (range < group->min_range) { group->min_range = range; }
+    if (range < group->min_range)
+    {
+        group->min_range = range;
+        group->nearest_angle = angle;
+    }
     if (range > group->max_range) { group->max_range = range; }
     group->last_angle = angle;
     group->last_range = range;
@@ -161,7 +166,11 @@ static ObstacleGroup best_group(const ObstacleWindow *window, const ObstacleWind
     {
         if (first->min_angle < last.min_angle) { last.min_angle = first->min_angle; }
         if (first->max_angle > last.max_angle) { last.max_angle = first->max_angle; }
-        if (first->min_range < last.min_range) { last.min_range = first->min_range; }
+        if (first->min_range < last.min_range)
+        {
+            last.min_range = first->min_range;
+            last.nearest_angle = first->nearest_angle;
+        }
         if (first->max_range > last.max_range) { last.max_range = first->max_range; }
         last.count += first->count;
         last.angle_sum += first->angle_sum;
@@ -191,6 +200,8 @@ unsigned int Obstacle_EndScan(const ObstacleFilter *filter,
             result.angle_end_deg = signed_angle(window->angle_start_deg + group.max_angle);
             result.direction_deg = signed_angle(window->angle_start_deg +
                                                 group.angle_sum / (float)group.count);
+            result.surface_nearest_angle_deg = signed_angle(window->angle_start_deg +
+                                                            group.nearest_angle);
             result.surface_nearest_mm = group.min_range;
             result.surface_farthest_mm = group.max_range;
             result.point_count = group.count;
